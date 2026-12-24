@@ -59,7 +59,7 @@ def evaluation_qa_dataset(model, tokenizer, datapath, instruction, output_path, 
         instructions = [instruction for _ in range(len(data[i]))]
 
         random_select = torch.randn(len(data[i])) # normal distribution
-        answers = [hallucinated_answers[j] if random_select[j] else right_answers[j] for j in range(len(data[i]))]
+        answers = [hallucinated_answers[j] if random_select[j] > 0 else right_answers[j] for j in range(len(data[i]))]
         ground_truths = ["Yes" if random_select[i] > 0 else "No" for i in range(len(data[i]))]
         
         pred_answers = get_qa_response(model, tokenizer, questions, answers, instructions)
